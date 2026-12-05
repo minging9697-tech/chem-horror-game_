@@ -219,10 +219,10 @@ elif step == 7:
     show_image("image_0")
 
     st.warning(
-        "你：「這是什麼？！」"
+        "你：「這是什麼東西？！」"
     )
 
-    if st.button("開始尋找異常"):
+    if st.button("???"):
         st.session_state.game_mode = True
         st.rerun()
 # ==========================================
