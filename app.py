@@ -210,6 +210,7 @@ elif step == 6:
     if st.button("進入化學館"):
         st.session_state.game_mode = True
         st.session_state.show_level = True
+        create_round()
         st.rerun()
 
 # ==========================================
