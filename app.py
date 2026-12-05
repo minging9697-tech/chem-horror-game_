@@ -258,17 +258,19 @@ elif step == 5:
 # 回到化學館
 elif step == 6:
 
-    show_image("chem_night")
+    if not st.session_state.game_mode:
 
-    st.write(
-        "你：「誰在說話？好像沒什麼不一樣啊，趕快進去吧。」"
-    )
+        show_image("chem_night")
 
-    if st.button("進入化學館"):
-        st.session_state.game_mode = True
-        st.session_state.show_level = True
-        create_round()
-        st.rerun()
+        st.write(
+            "你：「誰在說話？好像沒什麼不一樣啊，趕快進去吧。」"
+        )
+
+        if st.button("進入化學館"):
+            st.session_state.game_mode = True
+            st.session_state.show_level = True
+            create_round()
+            st.rerun()
 
 # ==========================================
 # 遊戲初始化
