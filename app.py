@@ -457,7 +457,7 @@ if st.session_state.game_mode:
 
     if real_direction == "all_original":
 
-        mage_key = f"{direction}_original"
+        image_key = f"{direction}_original"
 
     elif real_direction == direction:
 
