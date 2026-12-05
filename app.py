@@ -215,18 +215,7 @@ elif step == 6:
     if st.button("進入化學館"):
         next_story()
 
-# 異常模式入口
-elif step == 7:
 
-    show_image("image_0")
-
-    st.warning(
-        "你：「這是什麼東西？！」"
-    )
-
-    if st.button("???"):
-        st.session_state.game_mode = True
-        st.rerun()
 # ==========================================
 # 遊戲初始化
 # ==========================================
