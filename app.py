@@ -455,20 +455,15 @@ if st.session_state.game_mode:
 
     real_index = st.session_state.modified_index
 
-    if real_direction == "all_original":
+    image_key = f"{direction}_original"
 
-        image_key = f"{direction}_original"
+    if real_direction == direction:
 
-    elif real_direction == direction:
+        test_key = f"{direction}_{real_index}"
 
-        image_key = f"{direction}_{real_index}"
+        if test_key in DIRECTION_IMAGES:
 
-    if image_key not in DIRECTION_IMAGES:
-        image_key = f"{direction}_original"
-
-    else:
-
-        image_key = f"{direction}_original"
+            image_key = test_key
 
     st.image(
         DIRECTION_IMAGES[image_key],
