@@ -205,10 +205,17 @@ elif step == 6:
     st.write(
         "你：「誰在說話？好像沒什麼不一樣啊，趕快進去吧。」"
     )
+
     if st.button("進入化學館"):
+
         st.session_state.game_mode = True
-        next_story()
-        
+
+        # 直接進入第0關
+        st.session_state.show_level = True
+
+        # 產生第0關（全原圖）
+        create_round()
+
         st.rerun()
 
 # ==========================================
