@@ -314,6 +314,14 @@ DIRECTION_IMAGES = {
 
 def create_round():
 
+    # 第0關固定原圖
+    if st.session_state.count == 0:
+
+        st.session_state.modified_direction = "all_original"
+        st.session_state.modified_index = 0
+
+        return
+
     directions = [
         "front",
         "back",
@@ -323,17 +331,22 @@ def create_round():
 
     rand = random.random()
 
+    # 15% 正常
     if rand < 0.15:
 
-        st.session_state.modified_direction = None
-        st.session_state.modified_index = None
+        st.session_state.modified_direction = "all_original"
+        st.session_state.modified_index = 0
 
     else:
 
         direction = random.choice(directions)
 
         st.session_state.modified_direction = direction
-        st.session_state.modified_index = random.randint(1, 4)
+
+        st.session_state.modified_index = random.randint(
+            1,
+            6
+        )
 
 
 if "round_created" not in st.session_state:
@@ -442,13 +455,16 @@ if st.session_state.game_mode:
 
     real_index = st.session_state.modified_index
 
-    if real_direction == direction:
+    if real_direction == "all_original":
+
+        mage_key = f"{direction}_original"
+
+    elif real_direction == direction:
 
         image_key = f"{direction}_{real_index}"
 
-        if image_key not in DIRECTION_IMAGES:
-
-            image_key = f"{direction}_original"
+    if image_key not in DIRECTION_IMAGES:
+        image_key = f"{direction}_original"
 
     else:
 
@@ -471,7 +487,7 @@ if st.session_state.game_mode:
 
         anomaly_exists = (
             st.session_state.modified_direction
-            is not None
+            != "all_original"
         )
 
         is_correct = False
