@@ -467,63 +467,63 @@ if st.session_state.game_mode:
 
     # 第0關固定原圖
 
-    if st.session_state.count == 0:
+        if st.session_state.count == 0:
 
-        st.session_state.modified_direction = "all_original"
-        st.session_state.modified_index = 0
+            st.session_state.modified_direction = "all_original"
+            st.session_state.modified_index = 0
 
-        return
+            return
 
-    rand = random.random()
+        rand = random.random()
 
     # =====================
     # 特殊事件 7
     # =====================
 
-    if rand < 0.015:
+        if rand < 0.015:
 
-        st.session_state.modified_direction = "all_group_7"
-        st.session_state.modified_index = 7
+            st.session_state.modified_direction = "all_group_7"
+            st.session_state.modified_index = 7
 
-        return
+            return
 
     # =====================
     # 特殊事件 8
     # =====================
 
-    elif rand < 0.030:
+        elif rand < 0.030:
 
-        st.session_state.modified_direction = "all_group_8"
-        st.session_state.modified_index = 8
+            st.session_state.modified_direction = "all_group_8"
+            st.session_state.modified_index = 8
 
-        return
+            return
 
     # =====================
     # 正常關卡
     # =====================
 
-    elif rand < 0.180:
+        elif rand < 0.180:
 
-        st.session_state.modified_direction = "all_original"
-        st.session_state.modified_index = 0
+            st.session_state.modified_direction = "all_original"
+            st.session_state.modified_index = 0
 
-    else:
+        else:
 
-        directions = [
-            "front",
-            "back",
-            "left",
-            "right"
-        ]
+            directions = [
+                "front",
+                "back",
+                "left",
+                "right"
+            ]
 
-        st.session_state.modified_direction = random.choice(
-            directions
-        )
+            st.session_state.modified_direction = random.choice(
+                directions
+            )
 
-        st.session_state.modified_index = random.randint(
-            1,
-            6
-        )
+            st.session_state.modified_index = random.randint(
+                1,
+                6
+            )
 
     if st.session_state.show_level:
 
