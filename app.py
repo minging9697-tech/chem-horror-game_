@@ -213,8 +213,8 @@ elif step == 6:
     )
 
     if st.button("進入化學館"):
-        next_story()
-
+        st.session_state.game_mode = True
+        st.rerun()
 
 # ==========================================
 # 遊戲初始化
