@@ -205,7 +205,7 @@ elif step == 6:
     st.write(
         "你：「誰在說話？好像沒什麼不一樣啊，趕快進去吧。」"
     )
-     next_story()
+      next_story()
 elif step == 7:
     if st.button("進入化學館"):
         st.session_state.game_mode = True
