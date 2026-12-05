@@ -1,71 +1,486 @@
 import streamlit as st
 import random
 
+# =========================
+# 基本設定
+# =========================
+
 st.set_page_config(
     page_title="化學館異常",
-    layout="wide"
+    page_icon="🏫",
+    layout="centered"
 )
+
+# =========================
+# Session State
+# =========================
+
+if "story_step" not in st.session_state:
+    st.session_state.story_step = 0
 
 if "count" not in st.session_state:
     st.session_state.count = 0
 
-if "current_anomaly" not in st.session_state:
-    st.session_state.current_anomaly = False
+if "current_config" not in st.session_state:
+    st.session_state.current_config = None
 
-images = {
-    "normal":
-    "https://github.com/minging9697-tech/-/raw/main/front_0_end.jpg?raw=true",
+# =========================
+# 圖片資料
+# =========================
 
-    "anomaly":
-    "https://github.com/minging9697-tech/-/raw/main/front_1.jpg?raw=true",
+IMAGE_PATHS = {
+
+    # 封面
+    "cover":
+    "https://github.com/minging9697-tech/-/blob/main/Designer.png?raw=true",
+
+    # 劇情圖片
+    "dorm_outside":
+    "https://github.com/minging9697-tech/-/blob/main/51205.jpg?raw=true",
+
+    "dorm_inside":
+    "https://github.com/minging9697-tech/-/blob/main/51206.jpg?raw=true",
+
+    "on_the_road":
+    "https://github.com/minging9697-tech/-/blob/main/on_the_road.jpg?raw=true",
+
+    "chem_night":
+    "https://github.com/minging9697-tech/-/blob/main/51207.jpg?raw=true",
+
+    "white_light":
+    "https://github.com/minging9697-tech/-/blob/main/5d1cd8a2-470e--7465e3fafa7b.png?raw=true",
+
+    "chem_day":
+    "https://github.com/minging9697-tech/-/blob/main/IMG20261125212846.jpg?raw=true",
+
+    "second_floor":
+    "https://github.com/minging9697-tech/-/blob/main/second_floor.jpg?raw=true",
+
+    "cabinet":
+    "https://github.com/minging9697-tech/-/blob/main/cabinet.jpg?raw=true",
+
+    "bed":
+    "https://github.com/minging9697-tech/-/blob/main/bed.jpg?raw=true",
+
+    # 關卡圖片
+    "image_0":
+    "https://github.com/minging9697-tech/-/raw/main/0.jpg?raw=true",
+
+    "image_1":
+    "https://github.com/minging9697-tech/-/raw/main/1.jpg?raw=true",
+
+    "image_2":
+    "https://github.com/minging9697-tech/-/raw/main/2.jpg?raw=true",
+
+    "image_3":
+    "https://github.com/minging9697-tech/-/raw/main/3.jpg?raw=true",
+
+    "image_4":
+    "https://github.com/minging9697-tech/-/raw/main/4.jpg?raw=true",
+
+    "image_5":
+    "https://github.com/minging9697-tech/-/raw/main/5.jpg?raw=true",
+
+    "image_6":
+    "https://github.com/minging9697-tech/-/raw/main/6.jpg?raw=true",
+
+    "image_7":
+    "https://github.com/minging9697-tech/-/raw/main/7.jpg?raw=true",
+
+    "image_8":
+    "https://github.com/minging9697-tech/-/raw/main/8.jpg?raw=true",
 }
+
+
+# =========================
+# 工具函數
+# =========================
+
+def show_image(key):
+
+    if key in IMAGE_PATHS:
+        st.image(
+            IMAGE_PATHS[key],
+            use_container_width=True
+        )
+
+
+def next_story():
+
+    st.session_state.story_step += 1
+    st.rerun()
+
+
+# =========================
+# 標題
+# =========================
 
 st.title("🏫 深夜化學館")
 
-st.write("請找出異常")
-
-if st.button("產生新畫面"):
-    st.session_state.current_anomaly = random.choice([True, False])
-
-if st.session_state.current_anomaly:
-    st.image(images["anomaly"])
-else:
-    st.image(images["normal"])
-
-answer = st.radio(
-    "是否有異常？",
-    ["Y", "N"]
+st.caption(
+    "靈感來自異常觀察類遊戲"
 )
 
-if st.button("確認答案"):
+# =========================
+# 劇情流程
+# =========================
 
-    real = st.session_state.current_anomaly
+step = st.session_state.story_step
 
-    correct = (
-        (real and answer == "Y")
-        or
-        (not real and answer == "N")
+# 封面
+if step == 0:
+
+    show_image("cover")
+
+    st.markdown("## 化學館異常")
+
+    if st.button("開始遊戲"):
+        next_story()
+
+# 宿舍外
+elif step == 1:
+
+    show_image("dorm_outside")
+
+    st.write(
+        "你：「早八連八真的好累，總算可以回宿舍休息了。」"
     )
 
-    if correct:
+    if st.button("開門"):
+        next_story()
 
-        st.success("正確")
+# 宿舍內
+elif step == 2:
 
-        st.session_state.count += 1
+    show_image("dorm_inside")
+
+    st.write(
+        "你：「ㄟ幹我預報忘記交了。截止時間是今天啊...」"
+    )
+
+    if st.button("前往化學館"):
+        next_story()
+
+# 路上
+elif step == 3:
+
+    show_image("on_the_road")
+
+    st.write(
+        "你：「為什麼化學館這麼遠啊，好累。」"
+    )
+
+    if st.button("繼續"):
+        next_story()
+
+# 化學館夜晚
+elif step == 4:
+
+    show_image("chem_night")
+
+    st.write(
+        "你：「咦，今天好冷，趕快交完回去睡覺。」"
+    )
+
+    if st.button("繼續"):
+        next_story()
+
+# 白光事件
+elif step == 5:
+
+    show_image("white_light")
+
+    st.write(
+        "你：「好亮，發生了什麼。」"
+    )
+
+    st.info(
+        "迷之聲：「孩子你可曾聽過深夜的化學館會發生什麼嗎。」"
+    )
+
+    if st.button("繼續"):
+        next_story()
+
+# 回到化學館
+elif step == 6:
+
+    show_image("chem_night")
+
+    st.write(
+        "你：「誰在說話？好像沒什麼不一樣啊，趕快進去吧。」"
+    )
+
+    if st.button("進入化學館"):
+        next_story()
+
+# 異常模式入口
+elif step == 7:
+
+    show_image("image_0")
+
+    st.warning(
+        "你：「這是什麼？！」"
+    )
+
+    if st.button("開始尋找異常"):
+        st.session_state.game_mode = True
+        st.rerun()
+# ==========================================
+# 遊戲初始化
+# ==========================================
+
+if "game_mode" not in st.session_state:
+    st.session_state.game_mode = False
+
+if "count" not in st.session_state:
+    st.session_state.count = 0
+
+if "modified_direction" not in st.session_state:
+    st.session_state.modified_direction = None
+
+if "modified_index" not in st.session_state:
+    st.session_state.modified_index = None
+
+
+# ==========================================
+# 異常圖片
+# ==========================================
+
+DIRECTION_IMAGES = {
+
+    "front_original":
+    "https://github.com/minging9697-tech/-/raw/main/front_0_end.jpg?raw=true",
+
+    "front_1":
+    "https://github.com/minging9697-tech/-/raw/main/front_1.jpg?raw=true",
+
+    "front_2":
+    "https://github.com/minging9697-tech/-/raw/main/front_2.jpg?raw=true",
+
+    "front_3":
+    "https://github.com/minging9697-tech/-/raw/main/front_3.jpg?raw=true",
+
+    "front_4":
+    "https://github.com/minging9697-tech/-/raw/main/front_4.jpg?raw=true",
+
+    "front_5":
+    "https://github.com/minging9697-tech/-/raw/main/front_5.jpg?raw=true",
+
+    "front_6":
+    "https://github.com/minging9697-tech/-/raw/main/front_6.jpg?raw=true",
+
+    "back_original":
+    "https://github.com/minging9697-tech/-/raw/main/back_0_end.jpg?raw=true",
+
+    "back_1":
+    "https://github.com/minging9697-tech/-/raw/main/back_1.jpg?raw=true",
+
+    "back_3":
+    "https://github.com/minging9697-tech/-/raw/main/back_3.jpg?raw=true",
+
+    "back_4":
+    "https://github.com/minging9697-tech/-/raw/main/back_4.jpg?raw=true",
+
+    "back_5":
+    "https://github.com/minging9697-tech/-/raw/main/back_5_2.jpg?raw=true",
+
+    "right_original":
+    "https://github.com/minging9697-tech/-/raw/main/right_0-end.jpg?raw=true",
+
+    "right_1":
+    "https://github.com/minging9697-tech/-/raw/main/right_1.jpg?raw=true",
+
+    "right_2":
+    "https://github.com/minging9697-tech/-/raw/main/right_2.jpg?raw=true",
+
+    "right_3":
+    "https://github.com/minging9697-tech/-/raw/main/right_3.jpg?raw=true",
+
+    "right_4":
+    "https://github.com/minging9697-tech/-/raw/main/right_4.jpg?raw=true",
+
+    "right_5":
+    "https://github.com/minging9697-tech/-/raw/main/right_5.jpg?raw=true",
+
+    "right_6":
+    "https://github.com/minging9697-tech/-/raw/main/right_6.jpg?raw=true",
+
+    "left_original":
+    "https://github.com/minging9697-tech/-/blob/main/left_0-end.jpg?raw=true",
+
+    "left_1":
+    "https://github.com/minging9697-tech/-/raw/main/left_1.jpg?raw=true",
+
+    "left_2":
+    "https://github.com/minging9697-tech/-/raw/main/left_2.jpg?raw=true",
+
+    "left_3":
+    "https://github.com/minging9697-tech/-/raw/main/left_3.jpg?raw=true",
+
+    "left_4":
+    "https://github.com/minging9697-tech/-/raw/main/left_4.jpg?raw=true",
+}
+
+
+# ==========================================
+# 產生題目
+# ==========================================
+
+def create_round():
+
+    directions = [
+        "front",
+        "back",
+        "left",
+        "right"
+    ]
+
+    rand = random.random()
+
+    if rand < 0.15:
+
+        st.session_state.modified_direction = None
+        st.session_state.modified_index = None
 
     else:
 
-        st.error("錯誤，重新開始")
+        direction = random.choice(directions)
 
-        st.session_state.count = 0
+        st.session_state.modified_direction = direction
+        st.session_state.modified_index = random.randint(1, 4)
 
-st.metric(
-    "連續正確",
-    st.session_state.count
-)
 
-if st.session_state.count >= 9:
+if "round_created" not in st.session_state:
 
-    st.balloons()
+    create_round()
+    st.session_state.round_created = True
 
-    st.success("恭喜通關")
+
+# ==========================================
+# 遊戲主體
+# ==========================================
+
+if st.session_state.game_mode:
+
+    st.header("化學館異常")
+
+    st.metric(
+        "目前連續正確",
+        st.session_state.count
+    )
+
+    direction = st.radio(
+        "查看方向",
+        [
+            "front",
+            "back",
+            "left",
+            "right"
+        ],
+        horizontal=True
+    )
+
+    real_direction = st.session_state.modified_direction
+
+    real_index = st.session_state.modified_index
+
+    if real_direction == direction:
+
+        image_key = f"{direction}_{real_index}"
+
+        if image_key not in DIRECTION_IMAGES:
+            image_key = f"{direction}_original"
+
+    else:
+
+        image_key = f"{direction}_original"
+
+    st.image(
+        DIRECTION_IMAGES[image_key],
+        use_container_width=True
+    )
+
+    answer = st.radio(
+        "是否有異常？",
+        [
+            "Y",
+            "N"
+        ]
+    )
+
+    if st.button("提交答案"):
+
+        anomaly_exists = (
+            st.session_state.modified_direction
+            is not None
+        )
+
+        correct = False
+
+        if anomaly_exists and answer == "Y":
+            correct = True
+
+        if (not anomaly_exists) and answer == "N":
+            correct = True
+
+        if correct:
+
+            st.success("答對了")
+
+            st.session_state.count += 1
+
+        else:
+
+            st.error("答錯，連勝歸零")
+
+            st.session_state.count = 0
+
+        create_round()
+
+        st.rerun()
+
+    # =====================
+    # 通關
+    # =====================
+
+    if st.session_state.count >= 9:
+
+        st.balloons()
+
+        st.header("🎉 通關")
+
+        st.image(
+            IMAGE_PATHS["chem_day"],
+            use_container_width=True
+        )
+
+        st.write(
+            "你：「呼，總算走出來了。」"
+        )
+
+        st.image(
+            IMAGE_PATHS["second_floor"],
+            use_container_width=True
+        )
+
+        st.write(
+            "你：「這化學館真的怪怪的。」"
+        )
+
+        st.image(
+            IMAGE_PATHS["cabinet"],
+            use_container_width=True
+        )
+
+        st.write(
+            "你：「總算成功交出預報。」"
+        )
+
+        st.image(
+            IMAGE_PATHS["bed"],
+            use_container_width=True
+        )
+
+        st.success(
+            "晚安世界，該睡了。"
+        )
