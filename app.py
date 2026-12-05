@@ -411,80 +411,75 @@ DIRECTION_IMAGES = {
 if st.session_state.game_mode:
 
     # =====================
-    # 通關
+    # 通關結局
     # =====================
 
-   if st.session_state.count >= 9:
+    if st.session_state.count >= 9:
 
-    # 第一幕
+        # 第一次進入結局時初始化
+        if "ending_step" not in st.session_state:
+            st.session_state.ending_step = 0
 
-    if "ending_step" not in st.session_state:
-        st.session_state.ending_step = 0
+        # 第一幕：化學館外
+        if st.session_state.ending_step == 0:
 
-    # 化學館外
+            st.image(
+                IMAGE_PATHS["chem_day"],
+                use_container_width=True
+            )
 
-    if st.session_state.ending_step == 0:
+            st.write(
+                "你：「呼，總算走出來了。」"
+            )
 
-        st.image(
-            IMAGE_PATHS["chem_day"],
-            use_container_width=True
-        )
+            if st.button("繼續", key="ending1"):
 
-        st.write(
-            "你：「呼，總算走出來了。」"
-        )
+                st.session_state.ending_step = 1
+                st.rerun()
 
-        if st.button("繼續", key="ending1"):
+        # 第二幕：二樓
+        elif st.session_state.ending_step == 1:
 
-            st.session_state.ending_step = 1
-            st.rerun()
+            st.image(
+                IMAGE_PATHS["second_floor"],
+                use_container_width=True
+            )
 
-    # 二樓
+            st.write(
+                "你：「這化學館真的怪怪的。」"
+            )
 
-    elif st.session_state.ending_step == 1:
+            st.write(
+                "你：「明天去問問學長姐關於化學館的傳說吧。」"
+            )
 
-        st.image(
-            IMAGE_PATHS["second_floor"],
-            use_container_width=True
-        )
+            if st.button("繼續", key="ending2"):
 
-        st.write(
-            "你：「這化學館真的怪怪的。」"
-        )
+                st.session_state.ending_step = 2
+                st.rerun()
 
-        st.write(
-            "你：「明天去問問學長姐關於化學館的傳說吧。」"
-        )
+        # 第三幕：預報櫃
+        elif st.session_state.ending_step == 2:
 
-        if st.button("繼續", key="ending2"):
+            st.image(
+                IMAGE_PATHS["cabinet"],
+                use_container_width=True
+            )
 
-            st.session_state.ending_step = 2
-            st.rerun()
+            st.write(
+                "你：「總算成功交出預報。」"
+            )
 
-    # 預報櫃
+            st.write(
+                "你：「可以回宿舍好好睡覺了。」"
+            )
 
-    elif st.session_state.ending_step == 2:
+            if st.button("繼續", key="ending3"):
 
-        st.image(
-            IMAGE_PATHS["cabinet"],
-            use_container_width=True
-        )
+                st.session_state.ending_step = 3
+                st.rerun()
 
-        st.write(
-            "你：「總算成功交出預報。」"
-        )
-
-        st.write(
-            "你：「可以回宿舍好好睡覺了。」"
-        )
-
-        if st.button("繼續", key="ending3"):
-
-            st.session_state.ending_step = 3
-            st.rerun()
-
-    # 床上
-
+        # 第四幕：床上
         elif st.session_state.ending_step == 3:
 
             st.image(
@@ -495,8 +490,8 @@ if st.session_state.game_mode:
             st.success(
                 "你：「晚安世界，該睡了。」"
             )
-        # 重新開始
 
+            # 重新開始遊戲
             if st.button("重新開始遊戲", key="restart"):
 
                 st.session_state.story_step = 0
@@ -511,72 +506,12 @@ if st.session_state.game_mode:
 
                 st.rerun()
 
+        # 結局結束，不再執行下面的遊戲內容
         st.stop()
 
     # =====================
-    # 關卡圖
+    # 關卡圖片
     # =====================
-    def create_round():
-
-    # 第0關固定原圖
-
-        if st.session_state.count == 0:
-
-            st.session_state.modified_direction = "all_original"
-            st.session_state.modified_index = 0
-
-            return
-
-        rand = random.random()
-
-    # =====================
-    # 特殊事件 7
-    # =====================
-
-        if rand < 0.015:
-
-            st.session_state.modified_direction = "all_group_7"
-            st.session_state.modified_index = 7
-
-            return
-
-    # =====================
-    # 特殊事件 8
-    # =====================
-
-        elif rand < 0.030:
-
-            st.session_state.modified_direction = "all_group_8"
-            st.session_state.modified_index = 8
-
-            return
-
-    # =====================
-    # 正常關卡
-    # =====================
-
-        elif rand < 0.180:
-
-            st.session_state.modified_direction = "all_original"
-            st.session_state.modified_index = 0
-
-        else:
-
-            directions = [
-                "front",
-                "back",
-                "left",
-                "right"
-            ]
-
-            st.session_state.modified_direction = random.choice(
-                directions
-            )
-
-            st.session_state.modified_index = random.randint(
-                1,
-                6
-            )
 
     if st.session_state.show_level:
 
@@ -589,6 +524,7 @@ if st.session_state.game_mode:
             IMAGE_PATHS[f"image_{current_level}"],
             use_container_width=True
         )
+
         if st.button("繼續"):
 
             st.session_state.show_level = False
@@ -621,25 +557,33 @@ if st.session_state.game_mode:
 
     image_key = f"{direction}_original"
 
-# 全正常
+    # =====================
+    # 全正常
+    # =====================
 
     if real_direction == "all_original":
 
         image_key = f"{direction}_original"
 
-# 特殊事件 7
+    # =====================
+    # 特殊事件 7
+    # =====================
 
     elif real_direction == "all_group_7":
 
         image_key = f"{direction}_7"
 
-# 特殊事件 8
+    # =====================
+    # 特殊事件 8
+    # =====================
 
     elif real_direction == "all_group_8":
 
         image_key = f"{direction}_8"
 
-# 單方向異常
+    # =====================
+    # 單方向異常
+    # =====================
 
     elif real_direction == direction:
 
@@ -649,10 +593,15 @@ if st.session_state.game_mode:
 
             image_key = test_key
 
+    # 顯示圖片
     st.image(
         DIRECTION_IMAGES[image_key],
         use_container_width=True
     )
+
+    # =====================
+    # 玩家回答
+    # =====================
 
     answer = st.radio(
         "是否有異常？",
@@ -661,6 +610,10 @@ if st.session_state.game_mode:
             "N"
         ]
     )
+
+    # =====================
+    # 提交答案
+    # =====================
 
     if st.button("提交答案"):
 
@@ -671,11 +624,19 @@ if st.session_state.game_mode:
 
         is_correct = False
 
+        # 有異常，回答 Y
         if anomaly_exists and answer == "Y":
+
             is_correct = True
 
+        # 沒有異常，回答 N
         if (not anomaly_exists) and answer == "N":
+
             is_correct = True
+
+        # =====================
+        # 答對
+        # =====================
 
         if is_correct:
 
@@ -685,6 +646,10 @@ if st.session_state.game_mode:
 
             st.session_state.show_level = True
 
+        # =====================
+        # 答錯
+        # =====================
+
         else:
 
             st.error("答錯，重新開始")
@@ -692,5 +657,8 @@ if st.session_state.game_mode:
             st.session_state.count = 0
 
             st.session_state.show_level = True
+
+            # 清除上一輪的結局進度
+            st.session_state.ending_step = 0
 
         st.rerun()
