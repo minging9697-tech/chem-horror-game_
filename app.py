@@ -28,67 +28,7 @@ if "current_config" not in st.session_state:
 # =========================
 # 圖片資料
 # =========================
-def create_round():
 
-    # 第0關固定原圖
-
-    if st.session_state.count == 0:
-
-        st.session_state.modified_direction = "all_original"
-        st.session_state.modified_index = 0
-
-        return
-
-    rand = random.random()
-
-    # =====================
-    # 特殊事件 7
-    # =====================
-
-    if rand < 0.015:
-
-        st.session_state.modified_direction = "all_group_7"
-        st.session_state.modified_index = 7
-
-        return
-
-    # =====================
-    # 特殊事件 8
-    # =====================
-
-    elif rand < 0.030:
-
-        st.session_state.modified_direction = "all_group_8"
-        st.session_state.modified_index = 8
-
-        return
-
-    # =====================
-    # 正常關卡
-    # =====================
-
-    elif rand < 0.180:
-
-        st.session_state.modified_direction = "all_original"
-        st.session_state.modified_index = 0
-
-    else:
-
-        directions = [
-            "front",
-            "back",
-            "left",
-            "right"
-        ]
-
-        st.session_state.modified_direction = random.choice(
-            directions
-        )
-
-        st.session_state.modified_index = random.randint(
-            1,
-            6
-        )
 
 IMAGE_PATHS = {
 
@@ -268,14 +208,9 @@ elif step == 6:
     )
 
     if st.button("進入化學館"):
-
+        next_story()
+        st.session_state.story_step = 7
         st.session_state.game_mode = True
-
-        # 直接進入第0關
-        st.session_state.show_level = True
-
-        # 產生第0關（全原圖）
-        create_round()
 
         st.rerun()
 
@@ -528,6 +463,67 @@ if st.session_state.game_mode:
     # =====================
     # 關卡圖
     # =====================
+    def create_round():
+
+    # 第0關固定原圖
+
+    if st.session_state.count == 0:
+
+        st.session_state.modified_direction = "all_original"
+        st.session_state.modified_index = 0
+
+        return
+
+    rand = random.random()
+
+    # =====================
+    # 特殊事件 7
+    # =====================
+
+    if rand < 0.015:
+
+        st.session_state.modified_direction = "all_group_7"
+        st.session_state.modified_index = 7
+
+        return
+
+    # =====================
+    # 特殊事件 8
+    # =====================
+
+    elif rand < 0.030:
+
+        st.session_state.modified_direction = "all_group_8"
+        st.session_state.modified_index = 8
+
+        return
+
+    # =====================
+    # 正常關卡
+    # =====================
+
+    elif rand < 0.180:
+
+        st.session_state.modified_direction = "all_original"
+        st.session_state.modified_index = 0
+
+    else:
+
+        directions = [
+            "front",
+            "back",
+            "left",
+            "right"
+        ]
+
+        st.session_state.modified_direction = random.choice(
+            directions
+        )
+
+        st.session_state.modified_index = random.randint(
+            1,
+            6
+        )
 
     if st.session_state.show_level:
 
