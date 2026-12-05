@@ -233,6 +233,33 @@ if "modified_index" not in st.session_state:
 # ==========================================
 
 DIRECTION_IMAGES = {
+    # ===== 特殊事件 7 =====
+
+    "front_7":
+    "https://github.com/minging9697-tech/-/blob/main/28027.jpg?raw=true",
+
+    "right_7":
+    "https://github.com/minging9697-tech/-/blob/main/28028.jpg?raw=true",
+
+    "back_7":
+    "https://github.com/minging9697-tech/-/blob/main/28029.jpg?raw=true",
+
+    "left_7":
+    "https://github.com/minging9697-tech/-/blob/main/28030.jpg?raw=true",
+
+# ===== 特殊事件 8 =====
+
+    "front_8":
+    "https://github.com/minging9697-tech/-/blob/main/51214.jpg?raw=true",
+
+    "right_8":
+    "https://github.com/minging9697-tech/-/blob/main/51215.jpg?raw=true",
+
+    "left_8":
+    "https://github.com/minging9697-tech/-/blob/main/51216.jpg?raw=true",
+
+    "back_8":
+    "https://github.com/minging9697-tech/-/blob/main/51217.jpg?raw=true",
 
     "front_original":
     "https://github.com/minging9697-tech/-/raw/main/front_0_end.jpg?raw=true",
@@ -315,6 +342,7 @@ DIRECTION_IMAGES = {
 def create_round():
 
     # 第0關固定原圖
+
     if st.session_state.count == 0:
 
         st.session_state.modified_direction = "all_original"
@@ -322,26 +350,51 @@ def create_round():
 
         return
 
-    directions = [
-        "front",
-        "back",
-        "left",
-        "right"
-    ]
-
     rand = random.random()
 
-    # 15% 正常
-    if rand < 0.15:
+    # =====================
+    # 特殊事件 7
+    # =====================
+
+    if rand < 0.015:
+
+        st.session_state.modified_direction = "all_group_7"
+        st.session_state.modified_index = 7
+
+        return
+
+    # =====================
+    # 特殊事件 8
+    # =====================
+
+    elif rand < 0.030:
+
+        st.session_state.modified_direction = "all_group_8"
+        st.session_state.modified_index = 8
+
+        return
+
+    # =====================
+    # 正常關卡
+    # =====================
+
+    elif rand < 0.180:
 
         st.session_state.modified_direction = "all_original"
         st.session_state.modified_index = 0
 
     else:
 
-        direction = random.choice(directions)
+        directions = [
+            "front",
+            "back",
+            "left",
+            "right"
+        ]
 
-        st.session_state.modified_direction = direction
+        st.session_state.modified_direction = random.choice(
+            directions
+        )
 
         st.session_state.modified_index = random.randint(
             1,
@@ -512,13 +565,33 @@ if st.session_state.game_mode:
 
     image_key = f"{direction}_original"
 
-    if real_direction == direction:
+# 全正常
 
-        test_key = f"{direction}_{real_index}"
+if real_direction == "all_original":
 
-        if test_key in DIRECTION_IMAGES:
+    image_key = f"{direction}_original"
 
-            image_key = test_key
+# 特殊事件 7
+
+elif real_direction == "all_group_7":
+
+    image_key = f"{direction}_7"
+
+# 特殊事件 8
+
+elif real_direction == "all_group_8":
+
+    image_key = f"{direction}_8"
+
+# 單方向異常
+
+elif real_direction == direction:
+
+    test_key = f"{direction}_{real_index}"
+
+    if test_key in DIRECTION_IMAGES:
+
+        image_key = test_key
 
     st.image(
         DIRECTION_IMAGES[image_key],
