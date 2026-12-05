@@ -416,13 +416,6 @@ if st.session_state.game_mode:
             IMAGE_PATHS[f"image_{current_level}"],
             use_container_width=True
         )
-
-        if current_level == 0:
-
-            st.warning(
-                "你：「這是什麼？！」"
-            )
-
         if st.button("繼續"):
 
             st.session_state.show_level = False
