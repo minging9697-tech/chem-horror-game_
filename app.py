@@ -485,33 +485,33 @@ if st.session_state.game_mode:
 
     # 床上
 
-    elif st.session_state.ending_step == 3:
+        elif st.session_state.ending_step == 3:
 
-        st.image(
-            IMAGE_PATHS["bed"],
-            use_container_width=True
-        )
+            st.image(
+                IMAGE_PATHS["bed"],
+                use_container_width=True
+            )
 
-        st.success(
-            "你：「晚安世界，該睡了。」"
-        )
+            st.success(
+                "你：「晚安世界，該睡了。」"
+            )
         # 重新開始
 
-        if st.button("重新開始遊戲", key="restart"):
+            if st.button("重新開始遊戲", key="restart"):
 
-            st.session_state.story_step = 0
-            st.session_state.count = 0
-            st.session_state.show_level = True
-            st.session_state.game_mode = False
+                st.session_state.story_step = 0
+                st.session_state.count = 0
+                st.session_state.show_level = True
+                st.session_state.game_mode = False
 
-            st.session_state.modified_direction = None
-            st.session_state.modified_index = None
+                st.session_state.modified_direction = None
+                st.session_state.modified_index = None
 
-            st.session_state.ending_step = 0
+                st.session_state.ending_step = 0
 
-            st.rerun()
+                st.rerun()
 
-    st.stop()
+        st.stop()
 
     # =====================
     # 關卡圖
