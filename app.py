@@ -109,7 +109,7 @@ def show_image(key):
 
 def next_story():
 
-    st.session_state. += 1
+    st.session_state.story_step += 1
     st.rerun()
 
 
