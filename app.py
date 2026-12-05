@@ -109,7 +109,7 @@ def show_image(key):
 
 def next_story():
 
-    st.session_state.story_step += 1
+    st.session_state. += 1
     st.rerun()
 
 
@@ -209,9 +209,8 @@ elif step == 6:
 
     if st.button("進入化學館"):
         next_story()
-        st.session_state.story_step = 7
         st.session_state.game_mode = True
-
+        st.session_state.show_level = True
         st.rerun()
 
 # ==========================================
