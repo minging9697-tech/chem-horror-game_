@@ -345,10 +345,7 @@ DIRECTION_IMAGES = {
 
 
 
-if "round_created" not in st.session_state:
 
-    create_round()
-    st.session_state.round_created = True
 
 
 # ==========================================
