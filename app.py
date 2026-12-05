@@ -560,8 +560,7 @@ if st.session_state.game_mode:
     )
 
     real_direction = st.session_state.modified_direction
-
-    real_index = st.session_state.modified_index
+real_index = st.session_state.modified_index
 
     image_key = f"{direction}_original"
 
