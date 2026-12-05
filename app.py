@@ -6,8 +6,7 @@ import random
 # =========================
 
 st.set_page_config(
-    page_title="化學館異常",
-    page_icon="🏫",
+    page_title="八號化學館",
     layout="centered"
 )
 
@@ -117,12 +116,7 @@ def next_story():
 # 標題
 # =========================
 
-st.title("🏫 深夜化學館")
-
-st.caption(
-    "靈感來自異常觀察類遊戲"
-)
-
+st.title("八號化學館")
 # =========================
 # 劇情流程
 # =========================
