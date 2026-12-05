@@ -208,7 +208,6 @@ elif step == 6:
     )
 
     if st.button("進入化學館"):
-        next_story()
         st.session_state.game_mode = True
         st.session_state.show_level = True
         st.rerun()
