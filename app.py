@@ -20,6 +20,8 @@ if "story_step" not in st.session_state:
 
 if "count" not in st.session_state:
     st.session_state.count = 0
+if "show_level" not in st.session_state:
+    st.session_state.show_level = True
 
 if "current_config" not in st.session_state:
     st.session_state.current_config = None
@@ -362,83 +364,6 @@ if "round_created" not in st.session_state:
 
 if st.session_state.game_mode:
 
-    st.header("化學館異常")
-
-    st.metric(
-        "目前連續正確",
-        st.session_state.count
-    )
-
-    direction = st.radio(
-        "查看方向",
-        [
-            "front",
-            "back",
-            "left",
-            "right"
-        ],
-        horizontal=True
-    )
-
-    real_direction = st.session_state.modified_direction
-
-    real_index = st.session_state.modified_index
-
-    if real_direction == direction:
-
-        image_key = f"{direction}_{real_index}"
-
-        if image_key not in DIRECTION_IMAGES:
-            image_key = f"{direction}_original"
-
-    else:
-
-        image_key = f"{direction}_original"
-
-    st.image(
-        DIRECTION_IMAGES[image_key],
-        use_container_width=True
-    )
-
-    answer = st.radio(
-        "是否有異常？",
-        [
-            "Y",
-            "N"
-        ]
-    )
-
-    if st.button("提交答案"):
-
-        anomaly_exists = (
-            st.session_state.modified_direction
-            is not None
-        )
-
-        correct = False
-
-        if anomaly_exists and answer == "Y":
-            correct = True
-
-        if (not anomaly_exists) and answer == "N":
-            correct = True
-
-        if correct:
-
-            st.success("答對了")
-
-            st.session_state.count += 1
-
-        else:
-
-            st.error("答錯，連勝歸零")
-
-            st.session_state.count = 0
-
-        create_round()
-
-        st.rerun()
-
     # =====================
     # 通關
     # =====================
@@ -484,3 +409,116 @@ if st.session_state.game_mode:
         st.success(
             "晚安世界，該睡了。"
         )
+
+        st.stop()
+
+    # =====================
+    # 關卡圖
+    # =====================
+
+    if st.session_state.show_level:
+
+        current_level = min(
+            st.session_state.count,
+            8
+        )
+
+        st.image(
+            IMAGE_PATHS[f"image_{current_level}"],
+            use_container_width=True
+        )
+
+        if current_level == 0:
+
+            st.warning(
+                "你：「這是什麼？！」"
+            )
+
+        if st.button("繼續"):
+
+            st.session_state.show_level = False
+
+            create_round()
+
+            st.rerun()
+
+        st.stop()
+
+    # =====================
+    # 尋找異常
+    # =====================
+
+    st.header("化學館異常")
+
+    direction = st.radio(
+        "查看方向",
+        [
+            "front",
+            "back",
+            "left",
+            "right"
+        ],
+        horizontal=True
+    )
+
+    real_direction = st.session_state.modified_direction
+
+    real_index = st.session_state.modified_index
+
+    if real_direction == direction:
+
+        image_key = f"{direction}_{real_index}"
+
+        if image_key not in DIRECTION_IMAGES:
+
+            image_key = f"{direction}_original"
+
+    else:
+
+        image_key = f"{direction}_original"
+
+    st.image(
+        DIRECTION_IMAGES[image_key],
+        use_container_width=True
+    )
+
+    answer = st.radio(
+        "是否有異常？",
+        [
+            "Y",
+            "N"
+        ]
+    )
+
+    if st.button("提交答案"):
+
+        anomaly_exists = (
+            st.session_state.modified_direction
+            is not None
+        )
+
+        is_correct = False
+
+        if anomaly_exists and answer == "Y":
+            is_correct = True
+
+        if (not anomaly_exists) and answer == "N":
+            is_correct = True
+
+        if is_correct:
+
+            st.success("答對了")
+
+            st.session_state.count += 1
+
+            st.session_state.show_level = True
+
+        else:
+
+            st.error("答錯，重新開始")
+
+            st.session_state.count = 0
+
+            st.session_state.show_level = True
+
+        st.rerun()
