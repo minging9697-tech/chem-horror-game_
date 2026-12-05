@@ -566,31 +566,31 @@ if st.session_state.game_mode:
 
 # 全正常
 
-if real_direction == "all_original":
+    if real_direction == "all_original":
 
-    image_key = f"{direction}_original"
+        image_key = f"{direction}_original"
 
 # 特殊事件 7
 
-elif real_direction == "all_group_7":
+    elif real_direction == "all_group_7":
 
-    image_key = f"{direction}_7"
+        image_key = f"{direction}_7"
 
 # 特殊事件 8
 
-elif real_direction == "all_group_8":
+    elif real_direction == "all_group_8":
 
-    image_key = f"{direction}_8"
+        image_key = f"{direction}_8"
 
 # 單方向異常
 
-elif real_direction == direction:
+    elif real_direction == direction:
 
-    test_key = f"{direction}_{real_index}"
+        test_key = f"{direction}_{real_index}"
 
-    if test_key in DIRECTION_IMAGES:
+        if test_key in DIRECTION_IMAGES:
 
-        image_key = test_key
+            image_key = test_key
 
     st.image(
         DIRECTION_IMAGES[image_key],
