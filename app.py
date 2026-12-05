@@ -365,11 +365,16 @@ if st.session_state.game_mode:
     # 通關
     # =====================
 
-    if st.session_state.count >= 9:
+   if st.session_state.count >= 9:
 
-        st.balloons()
+    # 第一幕
 
-        st.header("🎉 通關")
+    if "ending_step" not in st.session_state:
+        st.session_state.ending_step = 0
+
+    # 化學館外
+
+    if st.session_state.ending_step == 0:
 
         st.image(
             IMAGE_PATHS["chem_day"],
@@ -380,6 +385,15 @@ if st.session_state.game_mode:
             "你：「呼，總算走出來了。」"
         )
 
+        if st.button("繼續", key="ending1"):
+
+            st.session_state.ending_step = 1
+            st.rerun()
+
+    # 二樓
+
+    elif st.session_state.ending_step == 1:
+
         st.image(
             IMAGE_PATHS["second_floor"],
             use_container_width=True
@@ -388,6 +402,19 @@ if st.session_state.game_mode:
         st.write(
             "你：「這化學館真的怪怪的。」"
         )
+
+        st.write(
+            "你：「明天去問問學長姐關於化學館的傳說吧。」"
+        )
+
+        if st.button("繼續", key="ending2"):
+
+            st.session_state.ending_step = 2
+            st.rerun()
+
+    # 預報櫃
+
+    elif st.session_state.ending_step == 2:
 
         st.image(
             IMAGE_PATHS["cabinet"],
@@ -398,16 +425,44 @@ if st.session_state.game_mode:
             "你：「總算成功交出預報。」"
         )
 
+        st.write(
+            "你：「可以回宿舍好好睡覺了。」"
+        )
+
+        if st.button("繼續", key="ending3"):
+
+            st.session_state.ending_step = 3
+            st.rerun()
+
+    # 床上
+
+    elif st.session_state.ending_step == 3:
+
         st.image(
             IMAGE_PATHS["bed"],
             use_container_width=True
         )
 
         st.success(
-            "晚安世界，該睡了。"
+            "你：「晚安世界，該睡了。」"
         )
+        # 重新開始
 
-        st.stop()
+        if st.button("重新開始遊戲", key="restart"):
+
+            st.session_state.story_step = 0
+            st.session_state.count = 0
+            st.session_state.show_level = True
+            st.session_state.game_mode = False
+
+            st.session_state.modified_direction = None
+            st.session_state.modified_index = None
+
+            st.session_state.ending_step = 0
+
+            st.rerun()
+
+    st.stop()
 
     # =====================
     # 關卡圖
