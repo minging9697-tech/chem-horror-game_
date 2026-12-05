@@ -28,67 +28,6 @@ if "current_config" not in st.session_state:
 # =========================
 # 圖片資料
 # =========================
-    def create_round():
-
-    # 第0關固定原圖
-
-        if st.session_state.count == 0:
-
-            st.session_state.modified_direction = "all_original"
-            st.session_state.modified_index = 0
-
-            return
-
-        rand = random.random()
-
-    # =====================
-    # 特殊事件 7
-    # =====================
-
-        if rand < 0.015:
-
-            st.session_state.modified_direction = "all_group_7"
-            st.session_state.modified_index = 7
-
-            return
-
-    # =====================
-    # 特殊事件 8
-    # =====================
-
-        elif rand < 0.030:
-
-            st.session_state.modified_direction = "all_group_8"
-            st.session_state.modified_index = 8
-
-            return
-
-    # =====================
-    # 正常關卡
-    # =====================
-
-        elif rand < 0.180:
-
-            st.session_state.modified_direction = "all_original"
-            st.session_state.modified_index = 0
-
-        else:
-
-            directions = [
-                "front",
-                "back",
-                "left",
-                "right"
-            ]
-
-            st.session_state.modified_direction = random.choice(
-                directions
-            )
-
-            st.session_state.modified_index = random.randint(
-                1,
-                6
-            )
 
 
 IMAGE_PATHS = {
@@ -158,6 +97,63 @@ IMAGE_PATHS = {
 # =========================
 # 工具函數
 # =========================
+def create_round():
+    
+
+    # 第0關固定原圖
+
+    if st.session_state.count == 0:
+        st.session_state.modified_direction = "all_original"
+        st.session_state.modified_index = 0
+        return
+
+    rand = random.random()
+
+
+    # =====================
+    # 特殊事件 7
+    # =====================
+
+    if rand < 0.015:
+        st.session_state.modified_direction = "all_group_7"
+        st.session_state.modified_index = 7
+
+        return
+
+    # =====================
+    # 特殊事件 8
+    # =====================
+    elif rand < 0.030:
+        
+        st.session_state.modified_direction = "all_group_8"
+        st.session_state.modified_index = 8
+        return
+
+    # =====================
+    # 正常關卡
+    # =====================
+
+    elif rand < 0.180:
+
+        st.session_state.modified_direction = "all_original"
+        st.session_state.modified_index = 0
+    else:
+
+        directions = [
+            "front",
+            "back",
+            "left",
+            "right"
+        ]
+
+        st.session_state.modified_direction = random.choice(
+            directions
+        )
+
+        st.session_state.modified_index = random.randint(
+            1,
+            6
+        )
 
 def show_image(key):
 
