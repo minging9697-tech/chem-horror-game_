@@ -327,7 +327,22 @@ def next_story():
 # =====================
 # 圖鑑模式
 # =====================
+st.title("八號化學館")
+with st.sidebar:
 
+    st.header("功能選單")
+
+    if st.button("📚 圖鑑"):
+
+        st.session_state.catalog_mode = True
+
+        st.rerun()
+
+    if st.button("🎮 回到遊戲"):
+
+        st.session_state.catalog_mode = False
+
+        st.rerun()
 if st.session_state.catalog_mode:
 
     st.title("📚 異常圖鑑")
@@ -359,22 +374,7 @@ if st.session_state.catalog_mode:
 
     st.stop()
 
-st.title("八號化學館")
-with st.sidebar:
 
-    st.header("功能選單")
-
-    if st.button("📚 圖鑑"):
-
-        st.session_state.catalog_mode = True
-
-        st.rerun()
-
-    if st.button("🎮 回到遊戲"):
-
-        st.session_state.catalog_mode = False
-
-        st.rerun()
 # =========================
 # 劇情流程
 # =========================
