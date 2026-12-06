@@ -658,7 +658,6 @@ if st.session_state.game_mode:
     # 尋找異常
     # =====================
 
-    st.header("化學館異常")
 
     direction = st.radio(
         "查看方向",
