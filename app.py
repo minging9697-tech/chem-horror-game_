@@ -399,8 +399,6 @@ if step == 0:
         st.session_state.selected_cover
     )
 
-    st.markdown("## 化學館異常")
-
     if st.button("開始遊戲"):
 
         next_story()
