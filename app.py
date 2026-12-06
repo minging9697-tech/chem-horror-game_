@@ -659,7 +659,14 @@ if st.session_state.game_mode:
     # 尋找異常
     # =====================
 
+    display_level = min(
+        st.session_state.count,
+        8
+    )
 
+    st.markdown(
+        f"###  第{display_level}關"
+    )
     direction = st.radio(
         "查看方向",
         [
