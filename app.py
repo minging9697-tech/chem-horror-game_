@@ -17,7 +17,8 @@ if "ending_step" not in st.session_state:
     st.session_state.ending_step = 0
 if "catalog_mode" not in st.session_state:
     st.session_state.catalog_mode = False
-    
+if "direction_reset" not in st.session_state:
+    st.session_state.direction_reset = 0
 if "story_step" not in st.session_state:
     st.session_state.story_step = 0
 
@@ -667,6 +668,8 @@ if st.session_state.game_mode:
             "left",
             "right"
         ],
+        index=0,
+        key=f"direction_{st.session_state.direction_reset}",
         horizontal=True
     )
 
@@ -764,11 +767,14 @@ if st.session_state.game_mode:
 
             st.session_state.show_level = True
 
+            st.session_state.direction_reset += 1
+
         # =====================
         # 答錯
         # =====================
 
         else:
+            
 
             st.error("答錯，重新開始")
 
@@ -776,6 +782,9 @@ if st.session_state.game_mode:
 
             st.session_state.show_level = True
 
+            st.session_state.direction_reset += 1
+
+            
             # 清除上一輪的結局進度
             st.session_state.ending_step = 0
 
