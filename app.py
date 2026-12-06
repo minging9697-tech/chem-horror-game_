@@ -21,6 +21,8 @@ if "direction_reset" not in st.session_state:
     st.session_state.direction_reset = 0
 if "story_step" not in st.session_state:
     st.session_state.story_step = 0
+if "help_mode" not in st.session_state:
+    st.session_state.help_mode = False
 
 if "count" not in st.session_state:
     st.session_state.count = 0
@@ -346,18 +348,88 @@ with st.sidebar:
 
     st.header("功能選單")
 
+    if st.button("📖 玩法介紹"):
+
+        st.session_state.help_mode = True
+
+        st.rerun()
+
     if st.button("📚 圖鑑"):
 
         st.session_state.catalog_mode = True
-        st.session_state.game_mode = False
+        st.session_state.help_mode = False
 
         st.rerun()
 
     if st.button("🎮 回到遊戲"):
 
         st.session_state.catalog_mode = False
+        st.session_state.help_mode = False
 
         st.rerun()
+if st.session_state.help_mode:
+
+    st.title("📖 玩法介紹")
+
+    st.markdown("""
+### 🎯 遊戲目標
+
+在深夜的化學館中尋找異常。
+
+每一關都可能出現異常，也可能完全正常，
+請透過切換視角觀察環境，判斷是否有異常發生。
+
+---
+
+### 🎮 操作方式
+
+1. 使用上方按鈕切換方向
+   - front（前）
+   - back（後）
+   - left（左）
+   - right（右）
+
+2. 觀察畫面
+
+3. 判斷：
+
+   - Y = 有異常
+   - N = 沒有異常
+
+4. 按下提交答案
+
+---
+
+### ✅ 答對
+
+答對後進入下一關。
+
+---
+
+### ❌ 答錯
+
+連續正確次數歸零，
+重新從第 0 關開始。
+
+---
+
+### 👁 特殊事件
+
+遊戲中存在極低機率出現的隱藏事件。
+
+部分異常無法在圖鑑中查看。
+
+祝你好運。
+""")
+
+    if st.button("返回"):
+
+        st.session_state.help_mode = False
+
+        st.rerun()
+
+    st.stop()
+
 if st.session_state.catalog_mode:
 
     st.title("📚 異常圖鑑")
