@@ -35,7 +35,8 @@ IMAGE_PATHS = {
     # 封面
     "cover":
     "https://github.com/minging9697-tech/-/blob/main/Designer.png?raw=true",
-
+    'cover':
+    'https://github.com/minging9697-tech/-/blob/main/Designer1.png?raw=true',
     # 劇情圖片
     "dorm_outside":
     "https://github.com/minging9697-tech/-/blob/main/51205.jpg?raw=true",
@@ -67,6 +68,8 @@ IMAGE_PATHS = {
     # 關卡圖片
     "image_0":
     "https://github.com/minging9697-tech/-/raw/main/0.jpg?raw=true",
+    'catalog':
+    'https://github.com/minging9697-tech/-/blob/main/colab.jpg?raw=true',
 
     "image_1":
     "https://github.com/minging9697-tech/-/raw/main/1.jpg?raw=true",
@@ -357,6 +360,8 @@ DIRECTION_IMAGES = {
 
     "back_5":
     "https://github.com/minging9697-tech/-/raw/main/back_5_2.jpg?raw=true",
+    "back_6":
+    "https://github.com/minging9697-tech/-/raw/main/back_6.jpg?raw=true",
 
     "right_original":
     "https://github.com/minging9697-tech/-/raw/main/right_0-end.jpg?raw=true",
@@ -393,6 +398,10 @@ DIRECTION_IMAGES = {
 
     "left_4":
     "https://github.com/minging9697-tech/-/raw/main/left_4.jpg?raw=true",
+    "left_5":
+    "https://github.com/minging9697-tech/-/blob/main/left_5.jpg?raw=true",
+    "left_6":
+    "https://github.com/minging9697-tech/-/blob/main/left_6.jpg?raw=true",
 }
 
 
