@@ -511,18 +511,6 @@ DIRECTION_IMAGES = {
 
     # 顯示名稱
 
-    st.subheader(selected)
-
-    # 顯示說明
-
-    st.info(
-        CATALOG_DATA[selected]
-    )
-
-    st.stop()
-
-
-
 
 
 
