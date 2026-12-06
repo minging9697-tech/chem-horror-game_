@@ -96,6 +96,9 @@ DIRECTION_IMAGES = {
 
     "back_1":
     "https://github.com/minging9697-tech/-/raw/main/back_1.jpg?raw=true",
+    "back_2":
+    "https://github.com/minging9697-tech/-/raw/main/back_2.jpg?raw=true",
+
 
     "back_3":
     "https://github.com/minging9697-tech/-/raw/main/back_3.jpg?raw=true",
