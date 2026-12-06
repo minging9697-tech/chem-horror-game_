@@ -30,6 +30,113 @@ if "current_config" not in st.session_state:
 # =========================
 # 圖片資料
 # =========================
+DIRECTION_IMAGES = {
+    # ===== 特殊事件 7 =====
+
+    "front_7":
+    "https://github.com/minging9697-tech/-/blob/main/28027.jpg?raw=true",
+
+    "right_7":
+    "https://github.com/minging9697-tech/-/blob/main/28028.jpg?raw=true",
+
+    "back_7":
+    "https://github.com/minging9697-tech/-/blob/main/28029.jpg?raw=true",
+
+    "left_7":
+    "https://github.com/minging9697-tech/-/blob/main/28030.jpg?raw=true",
+
+# ===== 特殊事件 8 =====
+
+    "front_8":
+    "https://github.com/minging9697-tech/-/blob/main/51214.jpg?raw=true",
+
+    "right_8":
+    "https://github.com/minging9697-tech/-/blob/main/51215.jpg?raw=true",
+
+    "left_8":
+    "https://github.com/minging9697-tech/-/blob/main/51216.jpg?raw=true",
+
+    "back_8":
+    "https://github.com/minging9697-tech/-/blob/main/51217.jpg?raw=true",
+
+    "front_original":
+    "https://github.com/minging9697-tech/-/raw/main/front_0_end.jpg?raw=true",
+
+    "front_1":
+    "https://github.com/minging9697-tech/-/raw/main/front_1.jpg?raw=true",
+
+    "front_2":
+    "https://github.com/minging9697-tech/-/raw/main/front_2.jpg?raw=true",
+
+    "front_3":
+    "https://github.com/minging9697-tech/-/raw/main/front_3.jpg?raw=true",
+
+    "front_4":
+    "https://github.com/minging9697-tech/-/raw/main/front_4.jpg?raw=true",
+
+    "front_5":
+    "https://github.com/minging9697-tech/-/raw/main/front_5.jpg?raw=true",
+
+    "front_6":
+    "https://github.com/minging9697-tech/-/raw/main/front_6.jpg?raw=true",
+
+    "back_original":
+    "https://github.com/minging9697-tech/-/raw/main/back_0_end.jpg?raw=true",
+
+    "back_1":
+    "https://github.com/minging9697-tech/-/raw/main/back_1.jpg?raw=true",
+
+    "back_3":
+    "https://github.com/minging9697-tech/-/raw/main/back_3.jpg?raw=true",
+
+    "back_4":
+    "https://github.com/minging9697-tech/-/raw/main/back_4.jpg?raw=true",
+
+    "back_5":
+    "https://github.com/minging9697-tech/-/raw/main/back_5_2.jpg?raw=true",
+    "back_6":
+    "https://github.com/minging9697-tech/-/raw/main/back_6.jpg?raw=true",
+
+    "right_original":
+    "https://github.com/minging9697-tech/-/raw/main/right_0-end.jpg?raw=true",
+
+    "right_1":
+    "https://github.com/minging9697-tech/-/raw/main/right_1.jpg?raw=true",
+
+    "right_2":
+    "https://github.com/minging9697-tech/-/raw/main/right_2.jpg?raw=true",
+
+    "right_3":
+    "https://github.com/minging9697-tech/-/raw/main/right_3.jpg?raw=true",
+
+    "right_4":
+    "https://github.com/minging9697-tech/-/raw/main/right_4.jpg?raw=true",
+
+    "right_5":
+    "https://github.com/minging9697-tech/-/raw/main/right_5.jpg?raw=true",
+
+    "right_6":
+    "https://github.com/minging9697-tech/-/raw/main/right_6.jpg?raw=true",
+
+    "left_original":
+    "https://github.com/minging9697-tech/-/blob/main/left_0-end.jpg?raw=true",
+
+    "left_1":
+    "https://github.com/minging9697-tech/-/raw/main/left_1.jpg?raw=true",
+
+    "left_2":
+    "https://github.com/minging9697-tech/-/raw/main/left_2.jpg?raw=true",
+
+    "left_3":
+    "https://github.com/minging9697-tech/-/raw/main/left_3.jpg?raw=true",
+
+    "left_4":
+    "https://github.com/minging9697-tech/-/raw/main/left_4.jpg?raw=true",
+    "left_5":
+    "https://github.com/minging9697-tech/-/blob/main/left_5.jpg?raw=true",
+    "left_6":
+    "https://github.com/minging9697-tech/-/blob/main/left_6.jpg?raw=true",
+}
 
 
 IMAGE_PATHS = {
@@ -396,113 +503,6 @@ if "modified_index" not in st.session_state:
 # 異常圖片
 # ==========================================
 
-DIRECTION_IMAGES = {
-    # ===== 特殊事件 7 =====
-
-    "front_7":
-    "https://github.com/minging9697-tech/-/blob/main/28027.jpg?raw=true",
-
-    "right_7":
-    "https://github.com/minging9697-tech/-/blob/main/28028.jpg?raw=true",
-
-    "back_7":
-    "https://github.com/minging9697-tech/-/blob/main/28029.jpg?raw=true",
-
-    "left_7":
-    "https://github.com/minging9697-tech/-/blob/main/28030.jpg?raw=true",
-
-# ===== 特殊事件 8 =====
-
-    "front_8":
-    "https://github.com/minging9697-tech/-/blob/main/51214.jpg?raw=true",
-
-    "right_8":
-    "https://github.com/minging9697-tech/-/blob/main/51215.jpg?raw=true",
-
-    "left_8":
-    "https://github.com/minging9697-tech/-/blob/main/51216.jpg?raw=true",
-
-    "back_8":
-    "https://github.com/minging9697-tech/-/blob/main/51217.jpg?raw=true",
-
-    "front_original":
-    "https://github.com/minging9697-tech/-/raw/main/front_0_end.jpg?raw=true",
-
-    "front_1":
-    "https://github.com/minging9697-tech/-/raw/main/front_1.jpg?raw=true",
-
-    "front_2":
-    "https://github.com/minging9697-tech/-/raw/main/front_2.jpg?raw=true",
-
-    "front_3":
-    "https://github.com/minging9697-tech/-/raw/main/front_3.jpg?raw=true",
-
-    "front_4":
-    "https://github.com/minging9697-tech/-/raw/main/front_4.jpg?raw=true",
-
-    "front_5":
-    "https://github.com/minging9697-tech/-/raw/main/front_5.jpg?raw=true",
-
-    "front_6":
-    "https://github.com/minging9697-tech/-/raw/main/front_6.jpg?raw=true",
-
-    "back_original":
-    "https://github.com/minging9697-tech/-/raw/main/back_0_end.jpg?raw=true",
-
-    "back_1":
-    "https://github.com/minging9697-tech/-/raw/main/back_1.jpg?raw=true",
-
-    "back_3":
-    "https://github.com/minging9697-tech/-/raw/main/back_3.jpg?raw=true",
-
-    "back_4":
-    "https://github.com/minging9697-tech/-/raw/main/back_4.jpg?raw=true",
-
-    "back_5":
-    "https://github.com/minging9697-tech/-/raw/main/back_5_2.jpg?raw=true",
-    "back_6":
-    "https://github.com/minging9697-tech/-/raw/main/back_6.jpg?raw=true",
-
-    "right_original":
-    "https://github.com/minging9697-tech/-/raw/main/right_0-end.jpg?raw=true",
-
-    "right_1":
-    "https://github.com/minging9697-tech/-/raw/main/right_1.jpg?raw=true",
-
-    "right_2":
-    "https://github.com/minging9697-tech/-/raw/main/right_2.jpg?raw=true",
-
-    "right_3":
-    "https://github.com/minging9697-tech/-/raw/main/right_3.jpg?raw=true",
-
-    "right_4":
-    "https://github.com/minging9697-tech/-/raw/main/right_4.jpg?raw=true",
-
-    "right_5":
-    "https://github.com/minging9697-tech/-/raw/main/right_5.jpg?raw=true",
-
-    "right_6":
-    "https://github.com/minging9697-tech/-/raw/main/right_6.jpg?raw=true",
-
-    "left_original":
-    "https://github.com/minging9697-tech/-/blob/main/left_0-end.jpg?raw=true",
-
-    "left_1":
-    "https://github.com/minging9697-tech/-/raw/main/left_1.jpg?raw=true",
-
-    "left_2":
-    "https://github.com/minging9697-tech/-/raw/main/left_2.jpg?raw=true",
-
-    "left_3":
-    "https://github.com/minging9697-tech/-/raw/main/left_3.jpg?raw=true",
-
-    "left_4":
-    "https://github.com/minging9697-tech/-/raw/main/left_4.jpg?raw=true",
-    "left_5":
-    "https://github.com/minging9697-tech/-/blob/main/left_5.jpg?raw=true",
-    "left_6":
-    "https://github.com/minging9697-tech/-/blob/main/left_6.jpg?raw=true",
-}
 
 
 # ==========================================
