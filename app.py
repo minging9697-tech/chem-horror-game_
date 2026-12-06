@@ -13,6 +13,8 @@ st.set_page_config(
 # =========================
 # Session State
 # =========================
+if "ending_step" not in st.session_state:
+    st.session_state.ending_step = 0
 if "catalog_mode" not in st.session_state:
     st.session_state.catalog_mode = False
     
@@ -26,6 +28,14 @@ if "show_level" not in st.session_state:
 
 if "current_config" not in st.session_state:
     st.session_state.current_config = None
+if "selected_cover" not in st.session_state:
+
+    st.session_state.selected_cover = random.choice(
+        [
+            "cover",
+            "cover1"
+        ]
+    )
 
 # =========================
 # 圖片資料
@@ -144,7 +154,7 @@ IMAGE_PATHS = {
     # 封面
     "cover":
     "https://github.com/minging9697-tech/-/blob/main/Designer.png?raw=true",
-    'cover':
+    'cover1':
     'https://github.com/minging9697-tech/-/blob/main/Designer1.png?raw=true',
     # 劇情圖片
     "dorm_outside":
@@ -335,6 +345,7 @@ with st.sidebar:
     if st.button("📚 圖鑑"):
 
         st.session_state.catalog_mode = True
+        st.session_state.game_mode = False
 
         st.rerun()
 
@@ -384,11 +395,14 @@ step = st.session_state.story_step
 # 封面
 if step == 0:
 
-    show_image("cover")
+    show_image(
+        st.session_state.selected_cover
+    )
 
     st.markdown("## 化學館異常")
 
     if st.button("開始遊戲"):
+
         next_story()
 
 # 宿舍外
@@ -469,7 +483,6 @@ elif step == 6:
         if st.button("進入化學館"):
             st.session_state.game_mode = True
             st.session_state.show_level = True
-            create_round()
             st.rerun()
 
 # ==========================================
@@ -593,12 +606,20 @@ if st.session_state.game_mode:
 
             # 重新開始遊戲
             if st.button("重新開始遊戲", key="restart"):
-
+                
                 st.session_state.story_step = 0
                 st.session_state.count = 0
+
+                st.session_state.selected_cover = random.choice(
+                    [
+                        "cover",
+                        "cover1"
+                    ]
+                )
+
                 st.session_state.show_level = True
                 st.session_state.game_mode = False
-
+ 
                 st.session_state.modified_direction = None
                 st.session_state.modified_index = None
 
