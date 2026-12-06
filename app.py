@@ -13,7 +13,9 @@ st.set_page_config(
 # =========================
 # Session State
 # =========================
-
+if "catalog_mode" not in st.session_state:
+    st.session_state.catalog_mode = False
+    
 if "story_step" not in st.session_state:
     st.session_state.story_step = 0
 
@@ -95,7 +97,56 @@ IMAGE_PATHS = {
     "image_8":
     "https://github.com/minging9697-tech/-/raw/main/8.jpg?raw=true",
 }
+CATALOG_DATA = {
 
+    # back
+
+    "back_1": "門口那個是什麼",
+    "back_2": "路上是不是有個人影",
+    "back_3": "咦阿",
+    "back_4": "牆壁上字是不是少了一個",
+    "back_5": "老老老老老老師，你好啊",
+    "back_6": "消防栓鑽出的那是什麼",
+
+    # right
+
+    "right_1": "滅火器好像少一個了",
+    "right_2": "你怎麼去樓梯上了",
+    "right_3": "那凹槽那是無頭人嗎",
+    "right_4": "拉瓦錫還是炤華老師",
+    "right_5": "監視器開眼了???",
+    "right_6": "地瓜大王，請原諒我",
+
+    # left
+
+    "left_1": "我是不是不用去二樓了",
+    "left_2": "門把呢？這門不開了嗎",
+    "left_3": "這次應該是叫警察了",
+    "left_4": "ㄟ不是我還沒遲交阿",
+    "left_5": "結...結報地獄",
+    "left_6": "你...不躲了嗎",
+
+    # front
+
+    "front_1": "104的門縫是什麼在看我",
+    "front_2": "我是要叫救護車還是警察",
+    "front_3": "門外那個需要幫你開門嗎",
+    "front_4": "飲水機呢",
+    "front_5": "路標這不對吧",
+    "front_6": "你誰啊你滾開阿",
+
+    # 特殊事件
+
+    "front_7": "特殊事件 7",
+    "back_7": "特殊事件 7",
+    "left_7": "特殊事件 7",
+    "right_7": "特殊事件 7",
+
+    "front_8": "特殊事件 8",
+    "back_8": "特殊事件 8",
+    "left_8": "特殊事件 8",
+    "right_8": "特殊事件 8",
+}
 
 # =========================
 # 工具函數
@@ -178,6 +229,21 @@ def next_story():
 # =========================
 
 st.title("八號化學館")
+with st.sidebar:
+
+    st.header("功能選單")
+
+    if st.button("📚 圖鑑"):
+
+        st.session_state.catalog_mode = True
+
+        st.rerun()
+
+    if st.button("🎮 回到遊戲"):
+
+        st.session_state.catalog_mode = False
+
+        st.rerun()
 # =========================
 # 劇情流程
 # =========================
@@ -408,7 +474,56 @@ DIRECTION_IMAGES = {
 # ==========================================
 # 產生題目
 # ==========================================
+if st.session_state.catalog_mode:
 
+    st.image(
+        IMAGE_PATHS["catalog"],
+        use_container_width=True
+    )
+
+    st.title("📚 異常圖鑑")
+
+    direction = st.selectbox(
+        "方向",
+        [
+            "front",
+            "back",
+            "left",
+            "right"
+        ]
+    )
+
+    options = sorted([
+        key
+        for key in CATALOG_DATA.keys()
+        if key.startswith(direction)
+    ])
+
+    selected = st.radio(
+        "異常",
+        options
+    )
+
+    # 顯示圖片
+
+    if selected in DIRECTION_IMAGES:
+
+        st.image(
+            DIRECTION_IMAGES[selected],
+            use_container_width=True
+        )
+
+    # 顯示名稱
+
+    st.subheader(selected)
+
+    # 顯示說明
+
+    st.info(
+        CATALOG_DATA[selected]
+    )
+
+    st.stop()
 
 
 
