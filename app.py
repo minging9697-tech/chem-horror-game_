@@ -227,6 +227,40 @@ def next_story():
 # =========================
 # 標題
 # =========================
+# =====================
+# 圖鑑模式
+# =====================
+
+if st.session_state.catalog_mode:
+
+    st.title("📚 異常圖鑑")
+
+    direction = st.selectbox(
+        "方向",
+        ["front", "back", "left", "right"]
+    )
+
+    options = sorted([
+        key
+        for key in CATALOG_DATA.keys()
+        if key.startswith(direction)
+    ])
+
+    selected = st.radio(
+        "異常",
+        options
+    )
+
+    st.image(
+        DIRECTION_IMAGES[selected],
+        use_container_width=True
+    )
+
+    st.info(
+        CATALOG_DATA[selected]
+    )
+
+    st.stop()
 
 st.title("八號化學館")
 with st.sidebar:
@@ -474,39 +508,6 @@ DIRECTION_IMAGES = {
 # ==========================================
 # 產生題目
 # ==========================================
-if st.session_state.catalog_mode:
-
-    st.title("📚 異常圖鑑")
-
-    direction = st.selectbox(
-        "方向",
-        [
-            "front",
-            "back",
-            "left",
-            "right"
-        ]
-    )
-
-    options = sorted([
-        key
-        for key in CATALOG_DATA.keys()
-        if key.startswith(direction)
-    ])
-
-    selected = st.radio(
-        "異常",
-        options
-    )
-
-    # 顯示圖片
-
-    if selected in DIRECTION_IMAGES:
-
-        st.image(
-            DIRECTION_IMAGES[selected],
-            use_container_width=True
-        )
 
     # 顯示名稱
 
