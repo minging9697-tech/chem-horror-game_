@@ -476,11 +476,6 @@ DIRECTION_IMAGES = {
 # ==========================================
 if st.session_state.catalog_mode:
 
-    st.image(
-        IMAGE_PATHS["catalog"],
-        use_container_width=True
-    )
-
     st.title("📚 異常圖鑑")
 
     direction = st.selectbox(
