@@ -8,15 +8,10 @@ import random
 st.set_page_config(
     page_title="八號化學館",
     layout="centered"
-    preload_images()
-)
-@st.cache_data
-def preload_images():
     
-    return (
-        list(DIRECTION_IMAGES.values())
-        + list(IMAGE_PATHS.values())
-    )
+)
+preload_images()
+
 # =========================
 # Session State
 # =========================
@@ -271,6 +266,13 @@ CATALOG_DATA = {
 # =========================
 # 工具函數
 # =========================
+@st.cache_data
+def preload_images():
+    
+    return (
+        list(DIRECTION_IMAGES.values())
+        + list(IMAGE_PATHS.values())
+    )
 def create_round():
     
 
