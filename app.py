@@ -743,11 +743,11 @@ if st.session_state.game_mode:
     display_level = min(
             st.session_state.count,
             8
-        )
+    )
 
-         st.markdown(
-            f"###  第{display_level}關"
-        )
+    st.markdown(
+        f"###  第{display_level}關"
+    )
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
