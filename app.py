@@ -769,10 +769,9 @@ with col4:
 direction = st.session_state.current_direction
     
 
-    real_direction = st.session_state.modified_direction
-    real_index = st.session_state.modified_index
-
-    image_key = f"{direction}_original"
+real_direction = st.session_state.modified_direction
+real_index = st.session_state.modified_index
+image_key = f"{direction}_original"
 
     # =====================
     # 全正常
