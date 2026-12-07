@@ -28,6 +28,8 @@ if "help_mode" not in st.session_state:
     st.session_state.help_mode = False
 if "assets_loaded" not in st.session_state:
     st.session_state.assets_loaded = False
+if "current_direction" not in st.session_state:
+    st.session_state.current_direction = "front"
 
 if "count" not in st.session_state:
     st.session_state.count = 0
@@ -686,6 +688,7 @@ if st.session_state.game_mode:
                 
                 st.session_state.story_step = 0
                 st.session_state.count = 0
+                st.session_state.current_direction = "front"
 
                 st.session_state.selected_cover = random.choice(
                     [
@@ -745,18 +748,26 @@ if st.session_state.game_mode:
     st.markdown(
         f"###  第{display_level}關"
     )
-    direction = st.radio(
-        "查看方向",
-        [
-            "front",
-            "back",
-            "left",
-            "right"
-        ],
-        index=0,
-        key=f"direction_{st.session_state.direction_reset}",
-        horizontal=True
-    )
+    col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    if st.button("⬆ 前方"):
+        st.session_state.current_direction = "front"
+
+with col2:
+    if st.button("⬇ 後方"):
+        st.session_state.current_direction = "back"
+
+with col3:
+    if st.button("⬅ 左方"):
+        st.session_state.current_direction = "left"
+
+with col4:
+    if st.button("➡ 右方"):
+        st.session_state.current_direction = "right"
+
+direction = st.session_state.current_direction
+    
 
     real_direction = st.session_state.modified_direction
     real_index = st.session_state.modified_index
@@ -853,6 +864,7 @@ if st.session_state.game_mode:
             st.session_state.show_level = True
 
             st.session_state.direction_reset += 1
+            st.session_state.current_direction = "front"
 
         # =====================
         # 答錯
@@ -868,6 +880,7 @@ if st.session_state.game_mode:
             st.session_state.show_level = True
 
             st.session_state.direction_reset += 1
+            st.session_state.current_direction = "front"
 
             
             # 清除上一輪的結局進度
