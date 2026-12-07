@@ -457,6 +457,24 @@ if step == 0:
             "▶ 開始遊戲",
             use_container_width=True
         ):
+                if st.button("開始遊戲"):
+
+            progress_text = st.empty()
+            progress_bar = st.progress(0)
+
+            for i in range(101):
+
+                progress_bar.progress(i)
+
+                progress_text.text(
+                    "正在進入化學館..."
+                )
+
+                time.sleep(0.01)
+
+            progress_bar.empty()
+
+            progress_text.empty()
 
             next_story()
 
@@ -483,7 +501,7 @@ if step == 0:
             st.rerun()
 
 
-        next_story()
+        
 
 # 宿舍外
 elif step == 1:
