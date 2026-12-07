@@ -31,6 +31,7 @@ if "assets_loaded" not in st.session_state:
 if "current_direction" not in st.session_state:
     st.session_state.current_direction = "front"
 
+
 if "count" not in st.session_state:
     st.session_state.count = 0
 if "show_level" not in st.session_state:
@@ -356,20 +357,6 @@ st.title("八號化學館")
 with st.sidebar:
 
     st.header("功能選單")
-
-    if st.button("📖 玩法介紹"):
-
-        st.session_state.help_mode = True
-
-        st.rerun()
-
-    if st.button("📚 圖鑑"):
-
-        st.session_state.catalog_mode = True
-        st.session_state.help_mode = False
-
-        st.rerun()
-
     if st.button("🎮 回到遊戲"):
 
         st.session_state.catalog_mode = False
@@ -462,6 +449,40 @@ if step == 0:
         st.session_state.selected_cover
     )
 
+    st.markdown("# 八號化學館")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+
+        if st.button(
+            "▶ 開始遊戲",
+            use_container_width=True
+        ):
+
+            next_story()
+
+    with col2:
+
+        if st.button(
+            "📚 異常圖鑑",
+            use_container_width=True
+        ):
+
+            st.session_state.catalog_mode = True
+
+            st.rerun()
+
+    with col3:
+
+        if st.button(
+            "📖 玩法介紹",
+            use_container_width=True
+        ):
+
+            st.session_state.help_mode = True
+
+            st.rerun()
     if st.button("開始遊戲"):
 
         progress_text = st.empty()
