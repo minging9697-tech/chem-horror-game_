@@ -1,5 +1,6 @@
 import streamlit as st
 import random
+import time
 
 # =========================
 # 基本設定
@@ -25,6 +26,8 @@ if "story_step" not in st.session_state:
     st.session_state.story_step = 0
 if "help_mode" not in st.session_state:
     st.session_state.help_mode = False
+if "assets_loaded" not in st.session_state:
+    st.session_state.assets_loaded = False
 
 if "count" not in st.session_state:
     st.session_state.count = 0
@@ -266,13 +269,7 @@ CATALOG_DATA = {
 # =========================
 # 工具函數
 # =========================
-@st.cache_data
-def preload_images():
-    
-    return (
-        list(DIRECTION_IMAGES.values())
-        + list(IMAGE_PATHS.values())
-    )
+
 
 def create_round():
     
@@ -458,12 +455,30 @@ step = st.session_state.story_step
 
 # 封面
 if step == 0:
-    preload_images()
+
     show_image(
         st.session_state.selected_cover
     )
 
     if st.button("開始遊戲"):
+
+        progress_text = st.empty()
+
+        progress_bar = st.progress(0)
+
+        for i in range(101):
+
+            progress_bar.progress(i)
+
+            progress_text.text(
+                "正在進入化學館..."
+            )
+
+            time.sleep(0.01)
+
+        progress_bar.empty()
+
+        progress_text.empty()
 
         next_story()
 
