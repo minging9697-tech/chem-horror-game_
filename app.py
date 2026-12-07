@@ -457,7 +457,6 @@ if step == 0:
             "▶ 開始遊戲",
             use_container_width=True
         ):
-                if st.button("開始遊戲"):
 
             progress_text = st.empty()
             progress_bar = st.progress(0)
