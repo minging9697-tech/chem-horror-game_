@@ -10,7 +10,7 @@ st.set_page_config(
     layout="centered"
     
 )
-preload_images()
+
 
 # =========================
 # Session State
@@ -273,6 +273,7 @@ def preload_images():
         list(DIRECTION_IMAGES.values())
         + list(IMAGE_PATHS.values())
     )
+
 def create_round():
     
 
@@ -457,7 +458,7 @@ step = st.session_state.story_step
 
 # 封面
 if step == 0:
-
+preload_images()
     show_image(
         st.session_state.selected_cover
     )
