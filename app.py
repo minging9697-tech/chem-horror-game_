@@ -8,6 +8,7 @@ import random
 st.set_page_config(
     page_title="八號化學館",
     layout="centered"
+    preload_images()
 )
 
 # =========================
@@ -39,7 +40,13 @@ if "selected_cover" not in st.session_state:
             "cover1"
         ]
     )
-
+@st.cache_data
+def preload_images():
+    
+    return (
+        list(DIRECTION_IMAGES.values())
+        + list(IMAGE_PATHS.values())
+    )
 # =========================
 # 圖片資料
 # =========================
