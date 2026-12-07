@@ -449,8 +449,6 @@ if step == 0:
         st.session_state.selected_cover
     )
 
-    st.markdown("# 八號化學館")
-
     col1, col2, col3 = st.columns(3)
 
     with col1:
@@ -483,25 +481,7 @@ if step == 0:
             st.session_state.help_mode = True
 
             st.rerun()
-    if st.button("開始遊戲"):
 
-        progress_text = st.empty()
-
-        progress_bar = st.progress(0)
-
-        for i in range(101):
-
-            progress_bar.progress(i)
-
-            progress_text.text(
-                "正在進入化學館..."
-            )
-
-            time.sleep(0.01)
-
-        progress_bar.empty()
-
-        progress_text.empty()
 
         next_story()
 
