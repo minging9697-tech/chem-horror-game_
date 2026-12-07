@@ -741,37 +741,37 @@ if st.session_state.game_mode:
     # =====================
 
     display_level = min(
-        st.session_state.count,
-        8
-    )
+            st.session_state.count,
+            8
+        )
 
-    st.markdown(
-        f"###  第{display_level}關"
-    )
+         st.markdown(
+            f"###  第{display_level}關"
+        )
     col1, col2, col3, col4 = st.columns(4)
 
-with col1:
-    if st.button("⬆ 前方"):
-        st.session_state.current_direction = "front"
+    with col1:
+        if st.button("⬆ 前方"):
+            st.session_state.current_direction = "front"
 
-with col2:
-    if st.button("⬇ 後方"):
-        st.session_state.current_direction = "back"
+    with col2:
+        if st.button("⬇ 後方"):
+            st.session_state.current_direction = "back"
 
-with col3:
-    if st.button("⬅ 左方"):
-        st.session_state.current_direction = "left"
+    with col3:
+        if st.button("⬅ 左方"):
+            st.session_state.current_direction = "left"
 
-with col4:
-    if st.button("➡ 右方"):
-        st.session_state.current_direction = "right"
+    with col4:
+        if st.button("➡ 右方"):
+            st.session_state.current_direction = "right"
 
-direction = st.session_state.current_direction
+    direction = st.session_state.current_direction
     
 
-real_direction = st.session_state.modified_direction
-real_index = st.session_state.modified_index
-image_key = f"{direction}_original"
+    real_direction = st.session_state.modified_direction
+    real_index = st.session_state.modified_index
+    image_key = f"{direction}_original"
 
     # =====================
     # 全正常
