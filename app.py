@@ -10,7 +10,13 @@ st.set_page_config(
     layout="centered"
     preload_images()
 )
-
+@st.cache_data
+def preload_images():
+    
+    return (
+        list(DIRECTION_IMAGES.values())
+        + list(IMAGE_PATHS.values())
+    )
 # =========================
 # Session State
 # =========================
@@ -40,13 +46,7 @@ if "selected_cover" not in st.session_state:
             "cover1"
         ]
     )
-@st.cache_data
-def preload_images():
-    
-    return (
-        list(DIRECTION_IMAGES.values())
-        + list(IMAGE_PATHS.values())
-    )
+
 # =========================
 # 圖片資料
 # =========================
