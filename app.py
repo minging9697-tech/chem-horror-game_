@@ -458,7 +458,7 @@ step = st.session_state.story_step
 
 # 封面
 if step == 0:
-preload_images()
+    preload_images()
     show_image(
         st.session_state.selected_cover
     )
